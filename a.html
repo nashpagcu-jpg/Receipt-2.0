@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOSHINGHO | Clicker Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+:root {
+  --navy: #233d59;
+  --blue: #397db7;
+  --blue2: #69a8dc;
+  --pale: #e9f3fc;
+  --line: #d9e6f2;
+  --muted: #7c91a8;
+  --shadow: 0 14px 40px rgba(47,83,120,.09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 30px 18px 60px;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--navy);
+  background:
+    radial-gradient(ellipse at 10% 0%, #d8ebfc 0, transparent 38%),
+    radial-gradient(ellipse at 95% 20%, #e1eefa 0, transparent 35%),
+    #f3f7fb;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  margin-bottom: 25px;
+  border-radius: 25px;
+  color: white;
+  background: linear-gradient(120deg,#233d59,#397db7 65%,#6ba9dc);
+  box-shadow: 0 18px 40px rgba(40,92,143,.2);
+}
+
+.hero::after {
+  content: "3D";
+  position: absolute;
+  right: 25px;
+  bottom: -45px;
+  font-size: 150px;
+  font-weight: 900;
+  opacity: .08;
+  transform: rotate(-10deg);
+}
+
+.brand-tag {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 30px;
+  background: rgba(255,255,255,.12);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  margin: 17px 0 7px;
+  font-size: clamp(28px,5vw,43px);
+  letter-spacing: -1.5px;
+}
+
+.hero p {
+  margin: 0;
+  color: #dceeff;
+  font-size: 14px;
+}
+
+.panel {
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(215,229,242,.9);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 21px;
+  box-shadow: var(--shadow);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  color: #397db7;
+  background: #e8f3fc;
+  font-size: 19px;
+}
+
+.section-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.section-head p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+  margin-bottom: 7px;
+  color: #647d97;
+}
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px 13px;
+  color: var(--navy);
+  background: #fbfdff;
+  font: inherit;
+  font-size: 14px;
+  transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue2);
+  box-shadow: 0 0 0 3px rgba(105,168,220,.15);
+  background: white;
+}
+
+input[readonly] {
+  background: #edf5fc;
+  color: #397db7;
+  font-weight: 800;
+}
+
+.field { min-width: 0; }
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.item-card {
+  padding: 19px;
+  margin-bottom: 15px;
+  border: 1px solid #dce9f5;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#fff,#f6faff);
+  box-shadow: 0 5px 18px rgba(46,85,124,.045);
+}
+
+.item-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+  gap: 12px;
+}
+
+.item-heading strong { font-size: 15px; }
+
+.item-number {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.item-number::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #5b9bd1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e6f2fc;
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 13px;
+}
+
+.item-grid.second {
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-top: 12px;
+}
+
+.auto-hint {
+  color: #6685a2;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.private-fields {
+  margin-top: 17px;
+  padding: 13px 14px 0;
+  border-top: 1px dashed #d6e3ef;
+}
+
+.private-title {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  color: #8b9daf;
+  font-weight: 850;
+  margin-bottom: 13px;
+}
+
+.private-fields .field { margin-bottom: 12px; }
+
+button {
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 17px;
+  cursor: pointer;
+  font-weight: 750;
+  font-size: 13px;
+  transition: transform .18s, box-shadow .18s, background .18s;
+}
+
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+
+.add-btn {
+  color: #28699f;
+  background: #e5f2fc;
+  border: 1px dashed #9fc5e6;
+}
+
+.add-btn:hover { background: #d9edfc; }
+
+.remove-btn {
+  padding: 8px 12px;
+  color: #b45a62;
+  background: #fff0f0;
+}
+
+.remove-btn:hover { background: #ffe2e4; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.primary-btn {
+  color: white;
+  background: linear-gradient(110deg,#3479b4,#65a6d9);
+  box-shadow: 0 6px 16px rgba(57,125,183,.2);
+}
+
+.dark-btn {
+  color: white;
+  background: #2d4864;
+}
+
+.reset-btn {
+  color: #536b84;
+  background: #eaf0f6;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 14px;
+}
+
+.summary-box {
+  padding: 19px;
+  border: 1px solid #e0eaf3;
+  border-radius: 15px;
+  background: #f8fbff;
+}
+
+.summary-box.total {
+  color: white;
+  background: linear-gradient(120deg,#2b5278,#4e91c8);
+  border: none;
+}
+
+.summary-label {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.summary-number {
+  display: block;
+  font-size: 25px;
+  font-weight: 850;
+  margin-top: 8px;
+}
+
+.summary-box.total .summary-number { font-size: 30px; }
+
+/* RECEIPT */
+#receipt {
+  padding: 30px;
+  border: 1px solid #dce7f1;
+  border-radius: 16px;
+  background: white;
+  color: #263d55;
+}
+
+.receipt-header {
+  text-align: center;
+  padding: 10px 0 21px;
+  border-bottom: 2px dashed #d5e2ed;
+}
+
+.receipt-logo {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: #eaf4fc;
+  color: #397db7;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+.receipt-header h2 {
+  margin: 13px 0 5px;
+  font-size: 26px;
+  color: #2c5f8d;
+}
+
+.receipt-header p {
+  margin: 0;
+  color: #8294a7;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.receipt-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 19px 0;
+  font-size: 13px;
+}
+
+.receipt-info strong { color: #71869b; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  font-size: 12px;
+}
+
+th {
+  padding: 12px 9px;
+  text-align: left;
+  background: #edf5fc;
+  color: #41698d;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 13px 9px;
+  border-bottom: 1px solid #e7edf3;
+}
+
+.receipt-total {
+  max-width: 310px;
+  margin: 20px 0 0 auto;
+}
+
+.receipt-total div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.receipt-total .final {
+  margin-top: 8px;
+  padding: 14px 0;
+  border-top: 2px solid #d5e2ed;
+  font-size: 21px;
+  font-weight: 900;
+  color: #2e75af;
+}
+
+.receipt-footer {
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px dashed #d5e2ed;
+  text-align: center;
+  color: #8a9bae;
+  font-size: 11px;
+}
+
+.receipt-footer strong {
+  display: block;
+  color: #477ba7;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.bottom-note {
+  text-align: center;
+  color: #8b9caf;
+  font-size: 11px;
+  padding: 4px 0 20px;
+}
+
+@media(max-width:720px) {
+  body { padding: 15px 11px 35px; }
+  .hero { padding: 25px 21px; }
+  .panel { padding: 18px; }
+  .two-columns, .item-grid, .item-grid.second {
+    grid-template-columns: 1fr;
+  }
+  .summary-grid { grid-template-columns: 1fr; }
+  #receipt { padding: 18px; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  body * { visibility: hidden; }
+
+  #receipt, #receipt * { visibility: visible; }
+
+  #receipt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .no-print { display: none !important; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="hero">
+  <span class="brand-tag">HOSHINGHO • CUSTOM PRINTS</span>
+  <h1>Clicker Studio.</h1>
+  <p>Your clicker orders, pricing and receipts — all in one place.</p>
+</header>
+
+<section class="panel no-print">
+  <div class="section-head">
+    <div class="section-icon">✦</div>
+    <div>
+      <h2>Customer Information</h2>
+      <p>Set up the order details.</p>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <div class="field">
+      <label>BUSINESS NAME</label>
+      <input id="businessName" value="HOSHINGHO CLICKER">
+    </div>
+    <div class="field">
+      <label>CUSTOMER NAME</label>
+      <input id="customerName" placeholder="Enter customer name">
+    </div>
+  </div>
+</section>
+
+<section class="panel no-print">
+  <div class="section-head">
+    <div class="section-icon">▦</div>
+    <div>
+      <h2>Build Your Order</h2>
+      <p>Type a clicker name to automatically set its slot count.</p>
+    </div>
+  </div>
+
+  <div id="items"></div>
+
+  <button class="add-btn" type="button" onclick="addItem()">
+    ＋ Add Another Clicker
+  </button>
+</section>
+
+<section class="panel no-print">
+  <div class="section-head">
+    <div class="section-icon">₱</div>
+    <div>
+      <h2>Order Summary</h2>
+      <p>Live calculation of your order.</p>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-box">
+      <span class="summary-label">TOTAL PIECES</span>
+      <strong class="summary-number" id="pieceCount">0</strong>
+    </div>
+    <div class="summary-box total">
+      <span class="summary-label">TOTAL ORDER PRICE</span>
+      <strong class="summary-number" id="grandTotal">₱0.00</strong>
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button class="primary-btn" onclick="saveReceipt()">↓ Save Receipt PNG</button>
+    <button class="dark-btn" onclick="window.print()">▤ Print / Save PDF</button>
+    <button class="reset-btn" onclick="resetOrder()">↻ Reset Order</button>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <div class="section-icon">▤</div>
+    <div>
+      <h2>Receipt Preview</h2>
+      <p>This is what your customer will receive.</p>
+    </div>
+  </div>
+
+  <div id="receipt">
+    <div class="receipt-header">
+      <span class="receipt-logo">HOSHINGHO</span>
+      <h2 id="receiptBusiness">HOSHINGHO CLICKER</h2>
+      <p>OFFICIAL ORDER RECEIPT</p>
+    </div>
+
+    <div class="receipt-info">
+      <div><strong>Customer:</strong> <span id="receiptCustomer">Walk-in Customer</span></div>
+      <div><strong>Date:</strong> <span id="receiptDate"></span></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clicker Name / Design</th>
+            <th>Slots</th>
+            <th>Color</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="receiptRows"></tbody>
+      </table>
+    </div>
+
+    <div class="receipt-total">
+      <div>
+        <span>Total Pieces</span>
+        <strong id="receiptPieces">0</strong>
+      </div>
+      <div class="final">
+        <span>TOTAL</span>
+        <span id="receiptTotal">₱0.00</span>
+      </div>
+    </div>
+
+    <div class="receipt-footer">
+      <strong>THANK YOU FOR YOUR ORDER!</strong>
+      HOSHINGHO CLICKER • Made with care.
+    </div>
+  </div>
+</section>
+
+<div class="bottom-note">
+  HOSHINGHO CLICKER STUDIO • Order Management
+</div>
+
+</div>
+
+<script>
+const prices = {
+  2: 80,
+  3: 100,
+  4: 120,
+  5: 140,
+  6: 160,
+  7: 180,
+  8: 200,
+  9: 220
+};
+
+const peso = amount => "₱" + Number(amount).toLocaleString("en-PH", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+function addItem(data = {}) {
+  const card = document.createElement("div");
+  card.className = "item-card";
+
+  card.innerHTML = `
+    <div class="item-heading">
+      <strong class="item-number">CLICKER ITEM</strong>
+      <button class="remove-btn" type="button">Remove</button>
+    </div>
+
+    <div class="item-grid">
+      <div class="field">
+        <label>CLICKER NAME / DESIGN</label>
+        <input class="clicker-name" placeholder="e.g. Nash, Row, Hoshingho">
+        <div class="auto-hint">Letters automatically determine the slot count.</div>
+      </div>
+
+      <div class="field">
+        <label>SLOT COUNT</label>
+        <select class="slots">
+          <option value="2">2 Slots — ₱80</option>
+          <option value="3">3 Slots — ₱100</option>
+          <option value="4">4 Slots — ₱120</option>
+          <option value="5">5 Slots — ₱140</option>
+          <option value="6">6 Slots — ₱160</option>
+          <option value="7">7 Slots — ₱180</option>
+          <option value="8">8 Slots — ₱200</option>
+          <option value="9">9 Slots — ₱220</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>QUANTITY</label>
+        <input class="quantity" type="number" min="1" step="1" value="1">
+      </div>
+    </div>
+
+    <div class="item-grid second">
+      <div class="field">
+        <label>CLICKER COLOR</label>
+        <input class="color" placeholder="e.g. Blue, Pink, Black">
+      </div>
+
+      <div class="field">
+        <label>UNIT PRICE</label>
+        <input class="price-display" readonly>
+      </div>
+
+      <div class="field">
+        <label>SUBTOTAL</label>
+        <input class="subtotal-display" readonly>
+      </div>
+    </div>
+
+    <div class="private-fields">
+      <div class="private-title">PRIVATE NOTES • NOT INCLUDED ON RECEIPT</div>
+
+      <div class="field">
+        <label>OTHER COLOR DETAILS</label>
+        <input class="color-detail" placeholder="e.g. Pastel blue, two-tone">
+      </div>
+
+      <div class="field">
+        <label>SPECIAL INSTRUCTIONS</label>
+        <textarea class="description" rows="2" placeholder="Extra requests and production notes..."></textarea>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("items").appendChild(card);
+
+  card.querySelector(".clicker-name").value = data.name || "";
+  card.querySelector(".slots").value = String(data.slots || 2);
+  card.querySelector(".quantity").value = data.quantity || 1;
+  card.querySelector(".color").value = data.color || "";
+  card.querySelector(".color-detail").value = data.colorDetail || "";
+  card.querySelector(".description").value = data.description || "";
+
+  card.querySelector(".remove-btn").addEventListener("click", () => {
+    card.remove();
+    updateItemNumbers();
+    calculate();
+  });
+
+  card.querySelectorAll("input, select, textarea").forEach(field => {
+    field.addEventListener("input", () => {
+      calculate(card, field);
+    });
+
+    field.addEventListener("change", () => {
+      calculate(card, field);
+    });
+  });
+
+  updateItemNumbers();
+  calculate();
+}
+
+function updateItemNumbers() {
+  document.querySelectorAll(".item-card").forEach((card, index) => {
+    card.querySelector(".item-number").textContent =
+      "CLICKER ITEM #" + (index + 1);
+  });
+}
+
+function calculate(changedCard = null, changedField = null) {
+  const cards = document.querySelectorAll(".item-card");
+  const receiptRows = document.getElementById("receiptRows");
+
+  receiptRows.replaceChildren();
+
+  let total = 0;
+  let pieces = 0;
+
+  cards.forEach(card => {
+    const name = card.querySelector(".clicker-name").value.trim();
+    const slotsSelect = card.querySelector(".slots");
+
+    // Count alphabetic letters only.
+    // Spaces, numbers and symbols are ignored.
+    const letterCount = (name.match(/[a-z]/gi) || []).length;
+
+    // Automatically set slots when typing the name.
+    // For names outside the 2–9 range, retain the previous selection.
+    if (name.length > 0 && letterCount >= 2 && letterCount <= 9) {
+      slotsSelect.value = String(letterCount);
+    }
+
+    const slots = Number(slotsSelect.value);
+
+    const quantity = Math.max(
+      1,
+      Math.floor(Number(card.querySelector(".quantity").value) || 1)
+    );
+
+    const color = card.querySelector(".color").value.trim();
+
+    const unitPrice = prices[slots] || 0;
+    const subtotal = unitPrice * quantity;
+
+    card.querySelector(".price-display").value = peso(unitPrice);
+    card.querySelector(".subtotal-display").value = peso(subtotal);
+
+    total += subtotal;
+    pieces += quantity;
+
+    const row = document.createElement("tr");
+
+    [
+      name || "Custom Clicker",
+      slots + " Slots",
+      color || "Not specified",
+      quantity,
+      peso(unitPrice),
+      peso(subtotal)
+    ].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    receiptRows.appendChild(row);
+  });
+
+  document.getElementById("pieceCount").textContent = pieces;
+  document.getElementById("grandTotal").textContent = peso(total);
+  document.getElementById("receiptPieces").textContent = pieces;
+  document.getElementById("receiptTotal").textContent = peso(total);
+}
+
+function updateReceiptDetails() {
+  const business = document.getElementById("businessName").value.trim();
+  const customer = document.getElementById("customerName").value.trim();
+
+  document.getElementById("receiptBusiness").textContent =
+    business || "HOSHINGHO CLICKER";
+
+  document.getElementById("receiptCustomer").textContent =
+    customer || "Walk-in Customer";
+
+  document.getElementById("receiptDate").textContent =
+    new Date().toLocaleDateString("en-PH", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+}
+
+document.getElementById("businessName").addEventListener("input", updateReceiptDetails);
+document.getElementById("customerName").addEventListener("input", updateReceiptDetails);
+
+async function saveReceipt() {
+  updateReceiptDetails();
+  calculate();
+
+  if (!window.html2canvas) {
+    alert("The PNG saving library could not load. Check your internet connection or use Print / Save PDF.");
+    return;
+  }
+
+  try {
+    const canvas = await html2canvas(
+      document.getElementById("receipt"),
+      {
+        scale: 2,
+        backgroundColor: "#ffffff"
+      }
+    );
+
+    const link = document.createElement("a");
+    link.download = "HOSHINGHO-Clicker-Receipt.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  } catch (error) {
+    alert("Could not save PNG. Please try Print / Save PDF.");
+  }
+}
+
+function resetOrder() {
+  if (!confirm("Reset the current order?")) return;
+
+  document.getElementById("businessName").value = "HOSHINGHO CLICKER";
+  document.getElementById("customerName").value = "";
+  document.getElementById("items").replaceChildren();
+
+  addItem();
+  updateReceiptDetails();
+  calculate();
+}
+
+addItem();
+updateReceiptDetails();
+</script>
+</body>
+</html>
