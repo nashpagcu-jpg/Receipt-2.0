@@ -22,7 +22,7 @@
 
 body {
   margin: 0;
-  padding: 30px 18px 60px;
+  padding: 25px 16px 50px;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: var(--navy);
   background:
@@ -39,9 +39,9 @@ body {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 32px;
-  margin-bottom: 25px;
-  border-radius: 25px;
+  padding: 30px;
+  margin-bottom: 22px;
+  border-radius: 24px;
   color: white;
   background: linear-gradient(120deg,#233d59,#397db7 65%,#6ba9dc);
   box-shadow: 0 18px 40px rgba(40,92,143,.2);
@@ -50,12 +50,11 @@ body {
 .hero::after {
   content: "3D";
   position: absolute;
-  right: 25px;
+  right: 20px;
   bottom: -45px;
-  font-size: 150px;
+  font-size: 145px;
   font-weight: 900;
   opacity: .08;
-  transform: rotate(-10deg);
 }
 
 .brand-tag {
@@ -64,91 +63,93 @@ body {
   border: 1px solid rgba(255,255,255,.3);
   border-radius: 30px;
   background: rgba(255,255,255,.12);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
   font-weight: 800;
 }
 
 .hero h1 {
-  margin: 17px 0 7px;
-  font-size: clamp(28px,5vw,43px);
+  margin: 15px 0 6px;
+  font-size: clamp(28px,5vw,42px);
   letter-spacing: -1.5px;
 }
 
 .hero p {
   margin: 0;
   color: #dceeff;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .panel {
-  background: rgba(255,255,255,.94);
+  background: rgba(255,255,255,.95);
   border: 1px solid rgba(215,229,242,.9);
-  border-radius: 20px;
-  padding: 25px;
-  margin-bottom: 21px;
+  border-radius: 19px;
+  padding: 23px;
+  margin-bottom: 20px;
   box-shadow: var(--shadow);
 }
 
 .section-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 11px;
+  margin-bottom: 19px;
 }
 
 .section-icon {
   display: grid;
   place-items: center;
-  width: 39px;
-  height: 39px;
+  width: 38px;
+  height: 38px;
   border-radius: 12px;
-  color: #397db7;
-  background: #e8f3fc;
-  font-size: 19px;
+  color: var(--blue);
+  background: var(--pale);
+  font-size: 18px;
+  flex-shrink: 0;
 }
 
 .section-head h2 {
-  font-size: 18px;
+  font-size: 17px;
   margin: 0;
 }
 
 .section-head p {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
   margin: 4px 0 0;
 }
 
 label {
   display: block;
-  font-size: 12px;
-  font-weight: 750;
+  font-size: 11px;
+  font-weight: 800;
   margin-bottom: 7px;
   color: #647d97;
+  letter-spacing: .3px;
 }
 
 input, select, textarea {
   width: 100%;
+  min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 12px 13px;
+  border-radius: 10px;
+  padding: 11px 12px;
   color: var(--navy);
   background: #fbfdff;
   font: inherit;
   font-size: 14px;
-  transition: .2s;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--blue2);
-  box-shadow: 0 0 0 3px rgba(105,168,220,.15);
+  box-shadow: 0 0 0 3px rgba(105,168,220,.14);
   background: white;
 }
 
 input[readonly] {
   background: #edf5fc;
-  color: #397db7;
+  color: var(--blue);
   font-weight: 800;
 }
 
@@ -157,27 +158,26 @@ input[readonly] {
 .two-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 17px;
+  gap: 15px;
 }
 
 .item-card {
-  padding: 19px;
-  margin-bottom: 15px;
+  padding: 17px;
+  margin-bottom: 14px;
   border: 1px solid #dce9f5;
-  border-radius: 17px;
+  border-radius: 16px;
   background: linear-gradient(145deg,#fff,#f6faff);
-  box-shadow: 0 5px 18px rgba(46,85,124,.045);
 }
 
 .item-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 17px;
-  gap: 12px;
+  margin-bottom: 15px;
+  gap: 10px;
 }
 
-.item-heading strong { font-size: 15px; }
+.item-heading strong { font-size: 14px; }
 
 .item-number {
   display: flex;
@@ -197,7 +197,7 @@ input[readonly] {
 .item-grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 13px;
+  gap: 12px;
 }
 
 .item-grid.second {
@@ -205,40 +205,44 @@ input[readonly] {
   margin-top: 12px;
 }
 
+.item-grid.third {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 12px;
+}
+
 .auto-hint {
   color: #6685a2;
-  font-size: 11px;
-  margin-top: 6px;
+  font-size: 10px;
+  margin-top: 5px;
 }
 
 .private-fields {
-  margin-top: 17px;
-  padding: 13px 14px 0;
+  margin-top: 16px;
+  padding: 13px 12px 0;
   border-top: 1px dashed #d6e3ef;
 }
 
 .private-title {
   font-size: 10px;
-  letter-spacing: 1.3px;
+  letter-spacing: 1px;
   color: #8b9daf;
   font-weight: 850;
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 }
 
 .private-fields .field { margin-bottom: 12px; }
 
-button {
+.add-btn, .primary-btn, .dark-btn, .reset-btn, .remove-btn {
   border: 0;
-  border-radius: 11px;
-  padding: 12px 17px;
+  border-radius: 10px;
+  padding: 12px 15px;
   cursor: pointer;
   font-weight: 750;
-  font-size: 13px;
-  transition: transform .18s, box-shadow .18s, background .18s;
+  font-size: 12px;
+  transition: .18s;
 }
 
 button:hover { transform: translateY(-2px); }
-button:active { transform: translateY(0); }
 
 .add-btn {
   color: #28699f;
@@ -246,21 +250,17 @@ button:active { transform: translateY(0); }
   border: 1px dashed #9fc5e6;
 }
 
-.add-btn:hover { background: #d9edfc; }
-
 .remove-btn {
-  padding: 8px 12px;
+  padding: 8px 11px;
   color: #b45a62;
   background: #fff0f0;
 }
 
-.remove-btn:hover { background: #ffe2e4; }
-
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 9px;
+  margin-top: 18px;
 }
 
 .primary-btn {
@@ -282,13 +282,13 @@ button:active { transform: translateY(0); }
 .summary-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
-  gap: 14px;
+  gap: 12px;
 }
 
 .summary-box {
-  padding: 19px;
+  padding: 17px;
   border: 1px solid #e0eaf3;
-  border-radius: 15px;
+  border-radius: 14px;
   background: #f8fbff;
 }
 
@@ -299,7 +299,7 @@ button:active { transform: translateY(0); }
 }
 
 .summary-label {
-  font-size: 12px;
+  font-size: 11px;
   opacity: .8;
 }
 
@@ -307,47 +307,49 @@ button:active { transform: translateY(0); }
   display: block;
   font-size: 25px;
   font-weight: 850;
-  margin-top: 8px;
+  margin-top: 7px;
 }
 
-.summary-box.total .summary-number { font-size: 30px; }
+.summary-box.total .summary-number { font-size: 28px; }
 
 /* RECEIPT */
 #receipt {
-  padding: 30px;
+  width: 100%;
+  padding: 25px;
   border: 1px solid #dce7f1;
-  border-radius: 16px;
+  border-radius: 15px;
   background: white;
   color: #263d55;
 }
 
 .receipt-header {
   text-align: center;
-  padding: 10px 0 21px;
+  padding: 5px 0 15px;
   border-bottom: 2px dashed #d5e2ed;
 }
 
 .receipt-logo {
   display: inline-block;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-radius: 30px;
   background: #eaf4fc;
   color: #397db7;
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 2px;
   font-weight: 900;
 }
 
 .receipt-header h2 {
-  margin: 13px 0 5px;
-  font-size: 26px;
+  margin: 10px 0 4px;
+  font-size: 23px;
   color: #2c5f8d;
+  overflow-wrap: anywhere;
 }
 
 .receipt-header p {
   margin: 0;
   color: #8294a7;
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 2px;
   font-weight: 700;
 }
@@ -356,93 +358,209 @@ button:active { transform: translateY(0); }
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 19px 0;
-  font-size: 13px;
+  gap: 7px 15px;
+  padding: 14px 0;
+  font-size: 11px;
 }
 
 .receipt-info strong { color: #71869b; }
 
-.table-wrap { overflow-x: auto; }
+.receipt-items {
+  display: grid;
+  gap: 8px;
+}
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 600px;
+.receipt-item {
+  border: 1px solid #e1eaf2;
+  border-radius: 9px;
+  padding: 10px;
+  background: #fff;
+  break-inside: avoid;
+}
+
+.receipt-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.receipt-item-name {
   font-size: 12px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
 }
 
-th {
-  padding: 12px 9px;
-  text-align: left;
-  background: #edf5fc;
-  color: #41698d;
-  font-size: 11px;
-  text-transform: uppercase;
+.receipt-item-subtotal {
+  font-size: 12px;
+  font-weight: 900;
+  color: #2e75af;
+  white-space: nowrap;
 }
 
-td {
-  padding: 13px 9px;
-  border-bottom: 1px solid #e7edf3;
+.receipt-item-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 7px;
+  padding-top: 8px;
+}
+
+.receipt-detail {
+  min-width: 0;
+  font-size: 10px;
+}
+
+.receipt-detail span {
+  display: block;
+  color: #8799ab;
+  font-size: 9px;
+  margin-bottom: 3px;
+}
+
+.receipt-detail strong {
+  display: block;
+  overflow-wrap: anywhere;
 }
 
 .receipt-total {
-  max-width: 310px;
-  margin: 20px 0 0 auto;
+  max-width: 270px;
+  margin: 14px 0 0 auto;
 }
 
 .receipt-total div {
   display: flex;
   justify-content: space-between;
-  padding: 8px 0;
-  font-size: 13px;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 11px;
 }
 
 .receipt-total .final {
-  margin-top: 8px;
-  padding: 14px 0;
+  margin-top: 5px;
+  padding: 11px 0;
   border-top: 2px solid #d5e2ed;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 900;
   color: #2e75af;
 }
 
 .receipt-footer {
-  margin-top: 25px;
-  padding-top: 17px;
+  margin-top: 15px;
+  padding-top: 11px;
   border-top: 1px dashed #d5e2ed;
   text-align: center;
   color: #8a9bae;
-  font-size: 11px;
+  font-size: 9px;
 }
 
 .receipt-footer strong {
   display: block;
   color: #477ba7;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   letter-spacing: 1px;
 }
 
 .bottom-note {
   text-align: center;
   color: #8b9caf;
-  font-size: 11px;
-  padding: 4px 0 20px;
+  font-size: 10px;
+  padding: 5px 0 15px;
 }
 
-@media(max-width:720px) {
-  body { padding: 15px 11px 35px; }
-  .hero { padding: 25px 21px; }
-  .panel { padding: 18px; }
-  .two-columns, .item-grid, .item-grid.second {
-    grid-template-columns: 1fr;
+/* PHONE LAYOUT */
+@media(max-width:600px) {
+  body { padding: 11px 9px 28px; }
+
+  .hero {
+    padding: 22px 19px;
+    border-radius: 18px;
   }
+
+  .hero h1 { font-size: 29px; }
+
+  .panel {
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 13px;
+  }
+
+  .two-columns,
+  .item-grid,
+  .item-grid.second,
+  .item-grid.third {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .item-grid .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .item-grid.second .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .item-card { padding: 13px; }
+
+  input, select, textarea {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+
+  .summary-box { padding: 13px 11px; }
+
+  .summary-number { font-size: 21px; }
+
+  .summary-box.total .summary-number { font-size: 22px; }
+
+  .button-row { display: grid; grid-template-columns: 1fr 1fr; }
+
+  .button-row button { width: 100%; }
+
+  .button-row .reset-btn { grid-column: 1 / -1; }
+
+  #receipt {
+    padding: 13px;
+    border-radius: 10px;
+  }
+
+  .receipt-header h2 { font-size: 19px; }
+
+  .receipt-info { font-size: 10px; }
+
+  .receipt-item { padding: 8px; }
+
+  .receipt-item-details {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 6px 4px;
+  }
+
+  .receipt-detail { font-size: 9px; }
+
+  .receipt-detail span { font-size: 8px; }
+
+  .receipt-item-name,
+  .receipt-item-subtotal { font-size: 10px; }
+
+  .receipt-total { max-width: 220px; }
+
+  .receipt-total .final { font-size: 17px; }
+}
+
+@media(max-width:360px) {
+  .two-columns { grid-template-columns: 1fr; }
+
   .summary-grid { grid-template-columns: 1fr; }
-  #receipt { padding: 18px; }
+
+  .receipt-item-details { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
 @media print {
-  @page { margin: 12mm; }
+  @page { margin: 10mm; }
 
   body {
     padding: 0;
@@ -458,7 +576,7 @@ td {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 15px;
+    padding: 10px;
     border: none;
     border-radius: 0;
     box-shadow: none;
@@ -504,7 +622,7 @@ td {
     <div class="section-icon">▦</div>
     <div>
       <h2>Build Your Order</h2>
-      <p>Type a clicker name to automatically set its slot count.</p>
+      <p>Customize your clickers and their prices.</p>
     </div>
   </div>
 
@@ -547,7 +665,7 @@ td {
     <div class="section-icon">▤</div>
     <div>
       <h2>Receipt Preview</h2>
-      <p>This is what your customer will receive.</p>
+      <p>Mobile-friendly customer receipt.</p>
     </div>
   </div>
 
@@ -563,21 +681,7 @@ td {
       <div><strong>Date:</strong> <span id="receiptDate"></span></div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Clicker Name / Design</th>
-            <th>Slots</th>
-            <th>Color</th>
-            <th>Qty</th>
-            <th>Price</th>
-            <th>Subtotal</th>
-          </tr>
-        </thead>
-        <tbody id="receiptRows"></tbody>
-      </table>
-    </div>
+    <div class="receipt-items" id="receiptItems"></div>
 
     <div class="receipt-total">
       <div>
@@ -634,7 +738,7 @@ function addItem(data = {}) {
       <div class="field">
         <label>CLICKER NAME / DESIGN</label>
         <input class="clicker-name" placeholder="e.g. Nash, Row, Hoshingho">
-        <div class="auto-hint">Letters automatically determine the slot count.</div>
+        <div class="auto-hint">Letters automatically determine slots.</div>
       </div>
 
       <div class="field">
@@ -664,12 +768,24 @@ function addItem(data = {}) {
       </div>
 
       <div class="field">
-        <label>UNIT PRICE</label>
-        <input class="price-display" readonly>
+        <label>BASE PRICE (₱)</label>
+        <input class="base-price" type="number" min="0" step="0.01" value="80">
       </div>
 
       <div class="field">
-        <label>SUBTOTAL</label>
+        <label>EXTRA CHARGE / PIECE (₱)</label>
+        <input class="extra-charge" type="number" min="0" step="0.01" value="0">
+      </div>
+    </div>
+
+    <div class="item-grid third">
+      <div class="field">
+        <label>FINAL PRICE / PIECE</label>
+        <input class="final-price" readonly>
+      </div>
+
+      <div class="field">
+        <label>TOTAL SUBTOTAL</label>
         <input class="subtotal-display" readonly>
       </div>
     </div>
@@ -695,6 +811,9 @@ function addItem(data = {}) {
   card.querySelector(".slots").value = String(data.slots || 2);
   card.querySelector(".quantity").value = data.quantity || 1;
   card.querySelector(".color").value = data.color || "";
+  card.querySelector(".base-price").value =
+    data.basePrice !== undefined ? data.basePrice : prices[data.slots || 2];
+  card.querySelector(".extra-charge").value = data.extraCharge || 0;
   card.querySelector(".color-detail").value = data.colorDetail || "";
   card.querySelector(".description").value = data.description || "";
 
@@ -705,13 +824,8 @@ function addItem(data = {}) {
   });
 
   card.querySelectorAll("input, select, textarea").forEach(field => {
-    field.addEventListener("input", () => {
-      calculate(card, field);
-    });
-
-    field.addEventListener("change", () => {
-      calculate(card, field);
-    });
+    field.addEventListener("input", () => calculate(card, field));
+    field.addEventListener("change", () => calculate(card, field));
   });
 
   updateItemNumbers();
@@ -725,11 +839,25 @@ function updateItemNumbers() {
   });
 }
 
+function makeDetail(label, value) {
+  const detail = document.createElement("div");
+  detail.className = "receipt-detail";
+
+  const heading = document.createElement("span");
+  heading.textContent = label;
+
+  const content = document.createElement("strong");
+  content.textContent = value;
+
+  detail.append(heading, content);
+  return detail;
+}
+
 function calculate(changedCard = null, changedField = null) {
   const cards = document.querySelectorAll(".item-card");
-  const receiptRows = document.getElementById("receiptRows");
+  const receiptItems = document.getElementById("receiptItems");
 
-  receiptRows.replaceChildren();
+  receiptItems.replaceChildren();
 
   let total = 0;
   let pieces = 0;
@@ -737,19 +865,27 @@ function calculate(changedCard = null, changedField = null) {
   cards.forEach(card => {
     const name = card.querySelector(".clicker-name").value.trim();
     const slotsSelect = card.querySelector(".slots");
+    const baseInput = card.querySelector(".base-price");
 
-    // Count alphabetic letters only.
-    // Spaces, numbers and symbols are ignored.
+    // Count letters only. Ignore spaces, numbers and symbols.
     const letterCount = (name.match(/[a-z]/gi) || []).length;
 
-    // Automatically set slots when typing the name.
-    // For names outside the 2–9 range, retain the previous selection.
-    if (name.length > 0 && letterCount >= 2 && letterCount <= 9) {
+    // Typing a name automatically updates the slot count and base price.
+    if (changedCard === card &&
+        changedField?.classList.contains("clicker-name") &&
+        letterCount >= 2 && letterCount <= 9) {
+
       slotsSelect.value = String(letterCount);
+      baseInput.value = prices[letterCount];
+    }
+
+    // Changing the slot dropdown updates the standard base price.
+    if (changedCard === card &&
+        changedField?.classList.contains("slots")) {
+      baseInput.value = prices[Number(slotsSelect.value)];
     }
 
     const slots = Number(slotsSelect.value);
-
     const quantity = Math.max(
       1,
       Math.floor(Number(card.querySelector(".quantity").value) || 1)
@@ -757,31 +893,52 @@ function calculate(changedCard = null, changedField = null) {
 
     const color = card.querySelector(".color").value.trim();
 
-    const unitPrice = prices[slots] || 0;
-    const subtotal = unitPrice * quantity;
+    const basePrice = Math.max(0, Number(baseInput.value) || 0);
+    const extraCharge = Math.max(
+      0,
+      Number(card.querySelector(".extra-charge").value) || 0
+    );
 
-    card.querySelector(".price-display").value = peso(unitPrice);
+    const finalPrice = basePrice + extraCharge;
+    const subtotal = finalPrice * quantity;
+
+    card.querySelector(".final-price").value = peso(finalPrice);
     card.querySelector(".subtotal-display").value = peso(subtotal);
 
     total += subtotal;
     pieces += quantity;
 
-    const row = document.createElement("tr");
+    // Build a compact receipt card that fits phone screens.
+    const receiptCard = document.createElement("div");
+    receiptCard.className = "receipt-item";
 
-    [
-      name || "Custom Clicker",
-      slots + " Slots",
-      color || "Not specified",
-      quantity,
-      peso(unitPrice),
-      peso(subtotal)
-    ].forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.appendChild(cell);
-    });
+    const top = document.createElement("div");
+    top.className = "receipt-item-top";
 
-    receiptRows.appendChild(row);
+    const itemName = document.createElement("div");
+    itemName.className = "receipt-item-name";
+    itemName.textContent = name || "Custom Clicker";
+
+    const itemSubtotal = document.createElement("div");
+    itemSubtotal.className = "receipt-item-subtotal";
+    itemSubtotal.textContent = peso(subtotal);
+
+    top.append(itemName, itemSubtotal);
+
+    const details = document.createElement("div");
+    details.className = "receipt-item-details";
+
+    details.append(
+      makeDetail("SLOTS", slots + " Slots"),
+      makeDetail("COLOR", color || "Not specified"),
+      makeDetail("QUANTITY", String(quantity)),
+      makeDetail("BASE / PIECE", peso(basePrice)),
+      makeDetail("EXTRA / PIECE", peso(extraCharge)),
+      makeDetail("FINAL / PIECE", peso(finalPrice))
+    );
+
+    receiptCard.append(top, details);
+    receiptItems.appendChild(receiptCard);
   });
 
   document.getElementById("pieceCount").textContent = pieces;
@@ -803,7 +960,7 @@ function updateReceiptDetails() {
   document.getElementById("receiptDate").textContent =
     new Date().toLocaleDateString("en-PH", {
       year: "numeric",
-      month: "long",
+      month: "short",
       day: "numeric"
     });
 }
@@ -816,18 +973,19 @@ async function saveReceipt() {
   calculate();
 
   if (!window.html2canvas) {
-    alert("The PNG saving library could not load. Check your internet connection or use Print / Save PDF.");
+    alert("PNG library could not load. Check your internet connection or use Print / Save PDF.");
     return;
   }
 
+  const receipt = document.getElementById("receipt");
+
   try {
-    const canvas = await html2canvas(
-      document.getElementById("receipt"),
-      {
-        scale: 2,
-        backgroundColor: "#ffffff"
-      }
-    );
+    const canvas = await html2canvas(receipt, {
+      scale: 2,
+      backgroundColor: "#ffffff",
+      width: receipt.scrollWidth,
+      windowWidth: receipt.scrollWidth
+    });
 
     const link = document.createElement("a");
     link.download = "HOSHINGHO-Clicker-Receipt.png";
